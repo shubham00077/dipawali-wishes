@@ -1,0 +1,223 @@
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7044e27f84a37746099ac2c2c25dca2d',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7044e27f84a37746099ac2c2c25dca2d/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिवाली की शुभकामनाएँ</title>
+    <!-- Google Fonts for a festive look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-color: #FFD700;
+            --maroon-color: #800000;
+            --dark-bg: #1a0505;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Fireworks canvas */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--gold-color);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .main-image {
+            max-width: 70%;
+            height: auto;
+            border-radius: 10px; 
+            border: 4px solid var(--gold-color);
+            box-shadow: 0 0 15px var(--gold-color);
+            margin-bottom: 20px;
+        }
+
+        .greeting h1 {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 3.5em;
+            color: var(--gold-color);
+            margin: 20px 0 10px 0;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 5px var(--gold-color), 0 0 10px var(--gold-color), 0 0 20px var(--maroon-color);
+        }
+
+        .from-name {
+            font-size: 1.5em;
+            color: #f7f7f7;
+            margin-top: 0;
+            font-weight: 300;
+            animation: fadeIn 2s;
+        }
+
+        .input-box {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .input-box p {
+            font-size: 1.1em;
+            color: #ddd;
+        }
+
+        #nameInput {
+            padding: 12px;
+            width: calc(100% - 28px);
+            max-width: 300px;
+            border: 1px solid var(--gold-color);
+            background-color: rgba(0,0,0,0.3);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        #nameInput::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-image: linear-gradient(45deg, var(--maroon-color), #ff5e62);
+            color: white;
+            border: 1px solid var(--gold-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 94, 98, 0.7);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px var(--gold-color), 0 0 15px var(--gold-color), 0 0 25px var(--maroon-color);
+            }
+            to {
+                text-shadow: 0 0 10px var(--gold-color), 0 0 25px var(--gold-color), 0 0 40px var(--maroon-color);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="container">
+        <img src="laxmi.gif" alt="लक्ष्मी जी की एनिमेटेड इमेज" class="main-image">
+
+        <div class="greeting">
+            <h1 id="greetingMessage">Happy Diwali</h1>
+            <p id="fromName" class="from-name"></p>
+        </div>
+
+        <div class="input-box">
+            <p>यहाँ अपना नाम लिखें और शुभकामनाएँ भेजें!</p>
+            <input type="text" id="nameInput" placeholder="आपका शुभ नाम">
+            <!-- The button text is updated for clarity -->
+            <button onclick="generateLink()">नाम लिखकर शेयर करें</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@latest/dist/fireworks.js"></script>
+    
+    <script>
+        const canvas = document.getElementById('fireworks-canvas');
+        const fireworks = new Fireworks(canvas, {
+            delay: { min: 30, max: 60 }, trace: 3, speed: 1.5,
+            explosion: 6, intensity: 8, rocketsPoint: { min: 40, max: 60 }
+        });
+        fireworks.start();
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('name');
+            const greetingMessageEl = document.getElementById('greetingMessage');
+            const fromNameEl = document.getElementById('fromName');
+
+            if (fromName && fromName.trim() !== '') {
+                greetingMessageEl.innerText = 'Happy Diwali';
+                fromNameEl.innerText = decodeURIComponent(fromName) + ' की ओर से !';
+            } else {
+                greetingMessageEl.innerText = 'शुभ दीपावली';
+                fromNameEl.innerText = 'यह त्यौहार आपके जीवन में खुशियाँ लाए';
+            }
+        };
+
+        function generateLink() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === '') {
+                alert('कृपया अपना नाम दर्ज करें।');
+                return;
+            }
+            const currentUrl = window.location.href.split('?')[0];
+            const newUrl = currentUrl + '?name=' + encodeURIComponent(name);
+            
+            // This is the Web Share API magic
+            if (navigator.share) {
+                navigator.share({
+                    title: 'दिवाली की शुभकामनाएँ',
+                    text: name + ' ने आपको दिवाली की शुभकामनाएँ भेजी हैं!',
+                    url: newUrl
+                }).catch(console.error);
+            } else {
+                // Fallback for browsers that don't support it (like on desktop)
+                prompt('यह ब्राउज़र ऑटो-शेयरिंग सपोर्ट नहीं करता। इस लिंक को कॉपी करें और शेयर करें:', newUrl);
+            }
+        }
+    </script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '7044e27f84a37746099ac2c2c25dca2d',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/7044e27f84a37746099ac2c2c25dca2d/invoke.js"></script>
